@@ -4,15 +4,15 @@
 
 WIRIPER Doctor is the PC intelligence, security, diagnostics, repair and performance companion to the WIRIPER Launcher and WIRIPER Download Manager — in the exact same design language (nebula glass, W mark, restrained white + warm-amber focus), with a beginner-friendly **Simple mode by default**, an **Advanced mode** with every technical detail, and **Persian (Farsi) + RTL** simple labels.
 
-> ⚠️ **Status: release candidate 3.0.12 — NOT FINAL.** The real-PC test on the owner's Windows machine is still **pending**, so Windows-only collectors are honestly labeled **UNVERIFIED**. Builds are **unsigned** (SmartScreen warning expected); code signing is Planned. Only the project owner declares FINAL.
+> ⚠️ **Status: release candidate 3.0.13 — NOT FINAL.** The real-PC test on the owner's Windows machine is still **pending**, so Windows-only collectors are honestly labeled **UNVERIFIED**. Builds are **unsigned** (SmartScreen warning expected); code signing is Planned. Only the project owner declares FINAL.
 
 ![Overview](docs/screenshots/overview.png)
 
 ## Download
 
-Latest release: **[v3.0.12](https://github.com/w1ripero/wiriper-doctor/releases/tag/v3.0.12)** · [All releases](https://github.com/w1ripero/wiriper-doctor/releases)
+Latest release: **[v3.0.13](https://github.com/w1ripero/wiriper-doctor/releases/tag/v3.0.13)** · [All releases](https://github.com/w1ripero/wiriper-doctor/releases)
 
-Direct downloads (latest release): [Setup.exe](https://github.com/w1ripero/wiriper-doctor/releases/latest/download/WIRIPER-Doctor-3.0.12-Setup.exe) · [Portable.zip](https://github.com/w1ripero/wiriper-doctor/releases/latest/download/WIRIPER-Doctor-3.0.12-Portable.zip) · [SHA256SUMS](https://github.com/w1ripero/wiriper-doctor/releases/latest/download/SHA256SUMS)
+Direct downloads (latest release): [Setup.exe](https://github.com/w1ripero/wiriper-doctor/releases/latest/download/WIRIPER-Doctor-3.0.13-Setup.exe) · [Portable.zip](https://github.com/w1ripero/wiriper-doctor/releases/latest/download/WIRIPER-Doctor-3.0.13-Portable.zip) · [SHA256SUMS](https://github.com/w1ripero/wiriper-doctor/releases/latest/download/SHA256SUMS)
 
 | Asset | What it is |
 |---|---|
@@ -43,6 +43,7 @@ Overview · System Health · Security · Performance · Windows Repair · Driver
 - **PC-test guide (3.0.2):** in-app Persian 9-step PC-test guide (Settings, RTL) + one-click redacted return-bundle reminder (Overview/Settings); nothing uploads itself.
 - **Beginner home:** Simple Overview starts with traffic-light status, a 3-step Start here card, and one next-step card for the most serious real issue.
 - **Startup + scan cancellation (3.0.7):** strict stress (`--stress-startup-scan`): single-flight scan gate (50 parallel starts → exactly 1 check, honest busy message), prompt mid-flight cancellation, 20 rapid start/cancel cycles, clean-close session cycle. Fixed: auto-refresh timer + clean-close handler were hidden behind a comment (every startup falsely said "did not close cleanly", 60s refresh never ran); main scan is now cancellable (sidebar button becomes Stop) and can no longer overlap the Overview check.
+- **Repair safety gates hardened (3.0.13):** confirm dialogs are one-shot (a double-tap cannot start an approved repair twice); quarantine restore/remove only trust copies confined to Doctor's own quarantine folder and hash-verified (a tampered index entry can no longer copy over or delete an arbitrary file); game-profile rollback now restores Game Mode/Game Bar too, not just the power plan; DNS rollback is only reported done when the command succeeds and the re-read matches. Self-test: 336/336. Audit: `--repair-safety-audit`.
 - **Persian beginner flow completed (3.0.12):** every Simple-mode button/card added since Phase 30 (privacy, deep security/performance/storage/memory/crash/hardware, update download, Windows self-diagnostic), plus scan/working/done/stop status, wizard, help and tour, now renders in Persian RTL instead of leftover English. Audit: `--fa-beginner-audit`.
 - **Update download hardened (3.0.12):** in-app update streams the Setup/Portable (no whole-file RAM load), allows 10 minutes for slow/filtered connections instead of timing out at 30 s, checks the exact byte size and SHA-256 against the release `SHA256SUMS`, and renames any unverified file to `.unverified` so it cannot be run by accident. Self-test: 329/329. Audit: `--stress-update-download`.
 - **Launcher-identical installer, hardened (3.0.12):** Setup follows the WIRIPER launcher installer (same NSIS structure, per-user no-admin install, Desktop + Start Menu shortcuts, uninstaller with keep/remove-data choice, version metadata), branded WIRIPER Doctor — plus Phase 69 guards: if Doctor is still running (e.g. in-app update), Setup asks and closes it before replacing locked files instead of half-installing; silent uninstall keeps your data by default; uninstall refuses an unexpected folder. Audit: `--installer-audit`.
@@ -109,7 +110,7 @@ Real Windows PC test pending (Windows paths UNVERIFIED) · unsigned build (verif
 
 WIRIPER Doctor همراه لانچر و دانلود منیجر WIRIPER است: برنامه کامل شناخت، امنیت، عیب‌یابی، تعمیر و بهینه‌سازی پی‌سی ویندوزی — با دقیقاً همان طراحی لانچر و دانلود منیجر، **حالت ساده برای مبتدی‌ها به‌صورت پیش‌فرض**، حالت پیشرفته با همه جزئیات فنی، و **رابط فارسی راست‌به‌چپ**.
 
-> ⚠️ **وضعیت: نسخه کاندید انتشار ۳.۰.۱۲ — فاینال نیست.** تست روی پی‌سی واقعی صاحب پروژه هنوز انجام نشده، پس بخش‌های مخصوص ویندوز صادقانه **تأییدنشده (UNVERIFIED)** برچسب خورده‌اند. برنامه امضای دیجیتال ندارد (هشدار SmartScreen طبیعی است). فاینال را فقط صاحب پروژه اعلام می‌کند.
+> ⚠️ **وضعیت: نسخه کاندید انتشار ۳.۰.۱۳ — فاینال نیست.** تست روی پی‌سی واقعی صاحب پروژه هنوز انجام نشده، پس بخش‌های مخصوص ویندوز صادقانه **تأییدنشده (UNVERIFIED)** برچسب خورده‌اند. برنامه امضای دیجیتال ندارد (هشدار SmartScreen طبیعی است). فاینال را فقط صاحب پروژه اعلام می‌کند.
 
 ## دانلود
 
