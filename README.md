@@ -4,15 +4,15 @@
 
 WIRIPER Doctor is the PC intelligence, security, diagnostics, repair and performance companion to the WIRIPER Launcher and WIRIPER Download Manager — in the exact same design language (nebula glass, W mark, restrained white + warm-amber focus), with a beginner-friendly **Simple mode by default**, an **Advanced mode** with every technical detail, and **Persian (Farsi) + RTL** simple labels.
 
-> ⚠️ **Status: release candidate 3.0.4 — NOT FINAL.** The real-PC test on the owner's Windows machine is still **pending**, so Windows-only collectors are honestly labeled **UNVERIFIED**. Builds are **unsigned** (SmartScreen warning expected); code signing is Planned. Only the project owner declares FINAL.
+> ⚠️ **Status: release candidate 3.0.5 — NOT FINAL.** The real-PC test on the owner's Windows machine is still **pending**, so Windows-only collectors are honestly labeled **UNVERIFIED**. Builds are **unsigned** (SmartScreen warning expected); code signing is Planned. Only the project owner declares FINAL.
 
 ![Overview](docs/screenshots/overview.png)
 
 ## Download
 
-Latest release: **[v3.0.4](https://github.com/w1ripero/wiriper-doctor/releases/tag/v3.0.4)** · [All releases](https://github.com/w1ripero/wiriper-doctor/releases)
+Latest release: **[v3.0.5](https://github.com/w1ripero/wiriper-doctor/releases/tag/v3.0.5)** · [All releases](https://github.com/w1ripero/wiriper-doctor/releases)
 
-Direct downloads (latest release): [Setup.exe](https://github.com/w1ripero/wiriper-doctor/releases/latest/download/WIRIPER-Doctor-3.0.4-Setup.exe) · [Portable.zip](https://github.com/w1ripero/wiriper-doctor/releases/latest/download/WIRIPER-Doctor-3.0.4-Portable.zip) · [SHA256SUMS](https://github.com/w1ripero/wiriper-doctor/releases/latest/download/SHA256SUMS)
+Direct downloads (latest release): [Setup.exe](https://github.com/w1ripero/wiriper-doctor/releases/latest/download/WIRIPER-Doctor-3.0.5-Setup.exe) · [Portable.zip](https://github.com/w1ripero/wiriper-doctor/releases/latest/download/WIRIPER-Doctor-3.0.5-Portable.zip) · [SHA256SUMS](https://github.com/w1ripero/wiriper-doctor/releases/latest/download/SHA256SUMS)
 
 | Asset | What it is |
 |---|---|
@@ -41,7 +41,8 @@ Overview · System Health · Security · Performance · Windows Repair · Driver
 - **AI Doctor:** local evidence correlation with confidence, predictions labeled **ESTIMATE**, before/after repair comparison; never executes changes itself.
 - **Beginner-first:** plain explanation per page, Good / Needs attention / Critical status, guided fix wizard, offline help search (EN/FA), onboarding tour, text scaling, WCAG-AA contrast, keyboard navigation.
 - **PC-test guide (3.0.2):** in-app Persian 9-step PC-test guide (Settings, RTL) + one-click redacted return-bundle reminder (Overview/Settings); nothing uploads itself.
-- **Beginner home (3.0.4):** Simple Overview starts with traffic-light status, a 3-step Start here card, and one next-step card for the most serious real issue.
+- **Beginner home:** Simple Overview starts with traffic-light status, a 3-step Start here card, and one next-step card for the most serious real issue.
+- **Every button answers (3.0.5):** after the real-PC report "opens, nothing works", all 142 click handlers were audited (`--handler-audit`): 83 data buttons now run off the UI thread with a visible Working state and an exact-error card on failure, 17 approval actions show progress + exact errors, navigation/settings are error-guarded, zero empty handlers. No silent failure, no frozen window from a slow Windows read.
 
 ## Safety & privacy (hard limits)
 
@@ -56,7 +57,7 @@ Overview · System Health · Security · Performance · Windows Repair · Driver
 
 | Area | Status |
 |---|---|
-| UI, Simple/Advanced, Persian/RTL, help, wizard | Implemented + Tested (283 self-tests; screenshots of all 16 sections) |
+| UI, Simple/Advanced, Persian/RTL, help, wizard | Implemented + Tested (289 self-tests; screenshots of all 16 sections) |
 | Cross-platform collectors (system/storage/memory/network/process) | Implemented + Tested |
 | Windows collectors (WMI, Defender, firewall, drivers, events, SMART…) | Implemented, **UNVERIFIED** until real-PC test |
 | Safe repairs / scans / DNS & profile changes | Implemented + Tested refusal/preview guards; Windows execution **UNVERIFIED** |
