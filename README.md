@@ -4,15 +4,15 @@
 
 WIRIPER Doctor is the PC intelligence, security, diagnostics, repair and performance companion to the WIRIPER Launcher and WIRIPER Download Manager — in the exact same design language (nebula glass, W mark, restrained white + warm-amber focus), with a beginner-friendly **Simple mode by default**, an **Advanced mode** with every technical detail, and **Persian (Farsi) + RTL** simple labels.
 
-> ⚠️ **Status: release candidate 3.0.1 — NOT FINAL.** The real-PC test on the owner's Windows machine is still **pending**, so Windows-only collectors are honestly labeled **UNVERIFIED**. Builds are **unsigned** (SmartScreen warning expected); code signing is Planned. Only the project owner declares FINAL.
+> ⚠️ **Status: release candidate 3.0.2 — NOT FINAL.** The real-PC test on the owner's Windows machine is still **pending**, so Windows-only collectors are honestly labeled **UNVERIFIED**. Builds are **unsigned** (SmartScreen warning expected); code signing is Planned. Only the project owner declares FINAL.
 
 ![Overview](docs/screenshots/overview.png)
 
 ## Download
 
-Latest release: **[v3.0.1](https://github.com/w1ripero/wiriper-doctor/releases/tag/v3.0.1)** · [All releases](https://github.com/w1ripero/wiriper-doctor/releases)
+Latest release: **[v3.0.2](https://github.com/w1ripero/wiriper-doctor/releases/tag/v3.0.2)** · [All releases](https://github.com/w1ripero/wiriper-doctor/releases)
 
-Direct downloads (latest release): [Setup.exe](https://github.com/w1ripero/wiriper-doctor/releases/latest/download/WIRIPER-Doctor-3.0.1-Setup.exe) · [Portable.zip](https://github.com/w1ripero/wiriper-doctor/releases/latest/download/WIRIPER-Doctor-3.0.1-Portable.zip) · [SHA256SUMS](https://github.com/w1ripero/wiriper-doctor/releases/latest/download/SHA256SUMS)
+Direct downloads (latest release): [Setup.exe](https://github.com/w1ripero/wiriper-doctor/releases/latest/download/WIRIPER-Doctor-3.0.2-Setup.exe) · [Portable.zip](https://github.com/w1ripero/wiriper-doctor/releases/latest/download/WIRIPER-Doctor-3.0.2-Portable.zip) · [SHA256SUMS](https://github.com/w1ripero/wiriper-doctor/releases/latest/download/SHA256SUMS)
 
 | Asset | What it is |
 |---|---|
@@ -40,6 +40,7 @@ Overview · System Health · Security · Performance · Windows Repair · Driver
 - **Hardware:** CPU/GPU/display refresh & HDR/audio/Bluetooth/USB audits, problem-device codes in plain words, NV UEFI/GOP readiness + VBIOS backup (analysis/backup only — **no firmware flashing**).
 - **AI Doctor:** local evidence correlation with confidence, predictions labeled **ESTIMATE**, before/after repair comparison; never executes changes itself.
 - **Beginner-first:** plain explanation per page, Good / Needs attention / Critical status, guided fix wizard, offline help search (EN/FA), onboarding tour, text scaling, WCAG-AA contrast, keyboard navigation.
+- **PC-test guide (3.0.2):** in-app Persian 9-step PC-test guide (Settings, RTL) + one-click redacted return-bundle reminder (Overview/Settings); nothing uploads itself.
 
 ## Safety & privacy (hard limits)
 
@@ -54,7 +55,7 @@ Overview · System Health · Security · Performance · Windows Repair · Driver
 
 | Area | Status |
 |---|---|
-| UI, Simple/Advanced, Persian/RTL, help, wizard | Implemented + Tested (269 self-tests; screenshots of all 16 sections) |
+| UI, Simple/Advanced, Persian/RTL, help, wizard | Implemented + Tested (279 self-tests; screenshots of all 16 sections) |
 | Cross-platform collectors (system/storage/memory/network/process) | Implemented + Tested |
 | Windows collectors (WMI, Defender, firewall, drivers, events, SMART…) | Implemented, **UNVERIFIED** until real-PC test |
 | Safe repairs / scans / DNS & profile changes | Implemented + Tested refusal/preview guards; Windows execution **UNVERIFIED** |
@@ -100,7 +101,7 @@ Real Windows PC test pending (Windows paths UNVERIFIED) · unsigned build (verif
 
 WIRIPER Doctor همراه لانچر و دانلود منیجر WIRIPER است: برنامه کامل شناخت، امنیت، عیب‌یابی، تعمیر و بهینه‌سازی پی‌سی ویندوزی — با دقیقاً همان طراحی لانچر و دانلود منیجر، **حالت ساده برای مبتدی‌ها به‌صورت پیش‌فرض**، حالت پیشرفته با همه جزئیات فنی، و **رابط فارسی راست‌به‌چپ**.
 
-> ⚠️ **وضعیت: نسخه کاندید انتشار ۳.۰.۱ — فاینال نیست.** تست روی پی‌سی واقعی صاحب پروژه هنوز انجام نشده، پس بخش‌های مخصوص ویندوز صادقانه **تأییدنشده (UNVERIFIED)** برچسب خورده‌اند. برنامه امضای دیجیتال ندارد (هشدار SmartScreen طبیعی است). فاینال را فقط صاحب پروژه اعلام می‌کند.
+> ⚠️ **وضعیت: نسخه کاندید انتشار ۳.۰.۲ — فاینال نیست.** تست روی پی‌سی واقعی صاحب پروژه هنوز انجام نشده، پس بخش‌های مخصوص ویندوز صادقانه **تأییدنشده (UNVERIFIED)** برچسب خورده‌اند. برنامه امضای دیجیتال ندارد (هشدار SmartScreen طبیعی است). فاینال را فقط صاحب پروژه اعلام می‌کند.
 
 ## دانلود
 
