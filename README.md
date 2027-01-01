@@ -4,13 +4,15 @@
 
 WIRIPER Doctor is the PC intelligence, security, diagnostics, repair and performance companion to the WIRIPER Launcher and WIRIPER Download Manager — in the exact same design language (nebula glass, W mark, restrained white + warm-amber focus), with a beginner-friendly **Simple mode by default**, an **Advanced mode** with every technical detail, and **Persian (Farsi) + RTL** simple labels.
 
-> ⚠️ **Status: release candidate 3.0.0 — NOT FINAL.** The real-PC test on the owner's Windows machine is still **pending**, so Windows-only collectors are honestly labeled **UNVERIFIED**. Builds are **unsigned** (SmartScreen warning expected); code signing is Planned. Only the project owner declares FINAL.
+> ⚠️ **Status: release candidate 3.0.1 — NOT FINAL.** The real-PC test on the owner's Windows machine is still **pending**, so Windows-only collectors are honestly labeled **UNVERIFIED**. Builds are **unsigned** (SmartScreen warning expected); code signing is Planned. Only the project owner declares FINAL.
 
 ![Overview](docs/screenshots/overview.png)
 
 ## Download
 
-Latest build: **[Releases](https://github.com/w1ripero/wiriper-doctor/releases)**
+Latest release: **[v3.0.0](https://github.com/w1ripero/wiriper-doctor/releases/tag/v3.0.0)** · [All releases](https://github.com/w1ripero/wiriper-doctor/releases)
+
+Direct downloads (latest release): [Setup.exe](https://github.com/w1ripero/wiriper-doctor/releases/latest/download/WIRIPER-Doctor-3.0.0-Setup.exe) · [Portable.zip](https://github.com/w1ripero/wiriper-doctor/releases/latest/download/WIRIPER-Doctor-3.0.0-Portable.zip) · [SHA256SUMS](https://github.com/w1ripero/wiriper-doctor/releases/latest/download/SHA256SUMS)
 
 | Asset | What it is |
 |---|---|
@@ -22,7 +24,7 @@ Both are self-contained Windows x64 (.NET 8 + Avalonia); no runtime install need
 
 ### In-app update (connected to this repo)
 
-**Settings → Check for a newer version** asks GitHub for the latest release of this repository, shows version + release notes, and only after your approval downloads Setup or Portable, verifies SHA-256 against the release `SHA256SUMS`, and opens the installer for you to run yourself. Nothing downloads or installs silently. CLI: `--github-update-check`, `--github-update-download [--portable] --approve`.
+**Settings → Check for a newer version** asks GitHub for the latest release of this repository, shows version + release notes, and only after your approval downloads Setup or Portable, verifies SHA-256 against the release `SHA256SUMS`, and opens the installer for you to run yourself. If the GitHub API rate limit is hit, the check falls back to the releases page. Nothing downloads or installs silently. CLI: `--github-update-check`, `--github-update-download [--portable] --approve`.
 
 ## What it does (16 sections)
 
@@ -52,7 +54,7 @@ Overview · System Health · Security · Performance · Windows Repair · Driver
 
 | Area | Status |
 |---|---|
-| UI, Simple/Advanced, Persian/RTL, help, wizard | Implemented + Tested (268 self-tests; screenshots of all 16 sections) |
+| UI, Simple/Advanced, Persian/RTL, help, wizard | Implemented + Tested (269 self-tests; screenshots of all 16 sections) |
 | Cross-platform collectors (system/storage/memory/network/process) | Implemented + Tested |
 | Windows collectors (WMI, Defender, firewall, drivers, events, SMART…) | Implemented, **UNVERIFIED** until real-PC test |
 | Safe repairs / scans / DNS & profile changes | Implemented + Tested refusal/preview guards; Windows execution **UNVERIFIED** |
