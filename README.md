@@ -4,15 +4,15 @@
 
 WIRIPER Doctor is the PC intelligence, security, diagnostics, repair and performance companion to the WIRIPER Launcher and WIRIPER Download Manager — in the exact same design language (nebula glass, W mark, restrained white + warm-amber focus), with a beginner-friendly **Simple mode by default**, an **Advanced mode** with every technical detail, and **Persian (Farsi) + RTL** simple labels.
 
-> ⚠️ **Status: release candidate 3.0.15 — NOT FINAL.** The real-PC test on the owner's Windows machine is still **pending**, so Windows-only collectors are honestly labeled **UNVERIFIED**. Builds are **unsigned** (SmartScreen warning expected); code signing is Planned. Only the project owner declares FINAL.
+> ⚠️ **Status: release candidate 3.0.16 — NOT FINAL.** The real-PC test on the owner's Windows machine is still **pending**, so Windows-only collectors are honestly labeled **UNVERIFIED**. Builds are **unsigned** (SmartScreen warning expected); code signing is Planned. Only the project owner declares FINAL.
 
 ![Overview](docs/screenshots/overview.png)
 
 ## Download
 
-Latest release: **[v3.0.15](https://github.com/w1ripero/wiriper-doctor/releases/tag/v3.0.15)** · [All releases](https://github.com/w1ripero/wiriper-doctor/releases)
+Latest release: **[v3.0.16](https://github.com/w1ripero/wiriper-doctor/releases/tag/v3.0.16)** · [All releases](https://github.com/w1ripero/wiriper-doctor/releases)
 
-Direct downloads (latest release): [Setup.exe](https://github.com/w1ripero/wiriper-doctor/releases/latest/download/WIRIPER-Doctor-3.0.15-Setup.exe) · [Portable.zip](https://github.com/w1ripero/wiriper-doctor/releases/latest/download/WIRIPER-Doctor-3.0.15-Portable.zip) · [SHA256SUMS](https://github.com/w1ripero/wiriper-doctor/releases/latest/download/SHA256SUMS)
+Direct downloads (latest release): [Setup.exe](https://github.com/w1ripero/wiriper-doctor/releases/latest/download/WIRIPER-Doctor-3.0.16-Setup.exe) · [Portable.zip](https://github.com/w1ripero/wiriper-doctor/releases/latest/download/WIRIPER-Doctor-3.0.16-Portable.zip) · [SHA256SUMS](https://github.com/w1ripero/wiriper-doctor/releases/latest/download/SHA256SUMS)
 
 | Asset | What it is |
 |---|---|
@@ -43,6 +43,7 @@ Overview · System Health · Security · Performance · Windows Repair · Driver
 - **PC-test guide (3.0.2):** in-app Persian 9-step PC-test guide (Settings, RTL) + one-click redacted return-bundle reminder (Overview/Settings); nothing uploads itself.
 - **Beginner home:** Simple Overview starts with traffic-light status, a 3-step Start here card, and one next-step card for the most serious real issue.
 - **Startup + scan cancellation (3.0.7):** strict stress (`--stress-startup-scan`): single-flight scan gate (50 parallel starts → exactly 1 check, honest busy message), prompt mid-flight cancellation, 20 rapid start/cancel cycles, clean-close session cycle. Fixed: auto-refresh timer + clean-close handler were hidden behind a comment (every startup falsely said "did not close cleanly", 60s refresh never ran); main scan is now cancellable (sidebar button becomes Stop) and can no longer overlap the Overview check.
+- **Data-honesty labels (3.0.16):** labels only claim what evidence supports. Unknown GitHub asset sizes say "size unknown" instead of the false "0 bytes" the rate-limit fallback produced, and the beginner status/wizard/next-step no longer say "Good / all set" when nothing was checked: empty evidence is "Not checked yet", all-unavailable is "Couldn't check", and mostly-unavailable is "Partly checked" with the real read count. Self-test: 359/359. Audit: `--honesty-audit`.
 - **Strict self-test anywhere (3.0.15):** `--selftest` run from anywhere but the repo root (exactly how it runs on an installed PC) reported a false FAIL because the installer audit resolved its script relative to the current directory. Repo files are now located by walking up from the working/app directory, and with no source tree present the audit logic is verified against a synthetic launcher-shaped script instead of failing. Every audit/stress CLI mode was re-run green in the VM; the Windows exe itself could not be run under the VM's Wine (broken Wine, honestly UNVERIFIED). Self-test: 350/350 from any directory. Audit: `--selftest-anywhere-audit`.
 - **Collector timeouts bounded (3.0.14):** a full check now has a 120 s collector budget instead of ~30 sequential 20 s PowerShell waits (worst case ~10 minutes that looked like "nothing works"); calls past the budget return an honest Unavailable instead of starting another wait. Process output reads are capped (256 KB) and the post-exit pipe wait is capped at 2 s, so a child process holding the pipe open can no longer hang a collector forever (same fix in Defender custom scan and VBIOS backup). DNS resolve is bounded at 3 s and temp-folder sizing is capped and labeled partial. Self-test: 344/344. Audit: `--collector-timeouts-audit`.
 - **Repair safety gates hardened (3.0.13):** confirm dialogs are one-shot (a double-tap cannot start an approved repair twice); quarantine restore/remove only trust copies confined to Doctor's own quarantine folder and hash-verified (a tampered index entry can no longer copy over or delete an arbitrary file); game-profile rollback now restores Game Mode/Game Bar too, not just the power plan; DNS rollback is only reported done when the command succeeds and the re-read matches. Self-test: 336/336. Audit: `--repair-safety-audit`.
@@ -112,7 +113,7 @@ Real Windows PC test pending (Windows paths UNVERIFIED) · unsigned build (verif
 
 WIRIPER Doctor همراه لانچر و دانلود منیجر WIRIPER است: برنامه کامل شناخت، امنیت، عیب‌یابی، تعمیر و بهینه‌سازی پی‌سی ویندوزی — با دقیقاً همان طراحی لانچر و دانلود منیجر، **حالت ساده برای مبتدی‌ها به‌صورت پیش‌فرض**، حالت پیشرفته با همه جزئیات فنی، و **رابط فارسی راست‌به‌چپ**.
 
-> ⚠️ **وضعیت: نسخه کاندید انتشار ۳.۰.۱۳ — فاینال نیست.** تست روی پی‌سی واقعی صاحب پروژه هنوز انجام نشده، پس بخش‌های مخصوص ویندوز صادقانه **تأییدنشده (UNVERIFIED)** برچسب خورده‌اند. برنامه امضای دیجیتال ندارد (هشدار SmartScreen طبیعی است). فاینال را فقط صاحب پروژه اعلام می‌کند.
+> ⚠️ **وضعیت: نسخه کاندید انتشار ۳.۰.۱۶ — فاینال نیست.** تست روی پی‌سی واقعی صاحب پروژه هنوز انجام نشده، پس بخش‌های مخصوص ویندوز صادقانه **تأییدنشده (UNVERIFIED)** برچسب خورده‌اند. برنامه امضای دیجیتال ندارد (هشدار SmartScreen طبیعی است). فاینال را فقط صاحب پروژه اعلام می‌کند.
 
 ## دانلود
 
