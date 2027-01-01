@@ -1,0 +1,164 @@
+# WIRIPER Doctor
+
+**Understand Everything. Protect Everything. Optimize Everything.**
+
+WIRIPER Doctor is the PC intelligence, security, diagnostics, repair and performance companion to the WIRIPER Launcher and WIRIPER Download Manager — in the exact same design language (nebula glass, W mark, restrained white + warm-amber focus), with a beginner-friendly **Simple mode by default**, an **Advanced mode** with every technical detail, and **Persian (Farsi) + RTL** simple labels.
+
+> ⚠️ **Status: release candidate 3.0.0 — NOT FINAL.** The real-PC test on the owner's Windows machine is still **pending**, so Windows-only collectors are honestly labeled **UNVERIFIED**. Builds are **unsigned** (SmartScreen warning expected); code signing is Planned. Only the project owner declares FINAL.
+
+![Overview](docs/screenshots/overview.png)
+
+## Download
+
+Latest build: **[Releases](https://github.com/w1ripero/wiriper-doctor/releases)**
+
+| Asset | What it is |
+|---|---|
+| `WIRIPER-Doctor-<version>-Setup.exe` | Per-user installer (NSIS), **no admin needed**, Start-menu shortcut + uninstaller; Doctor data kept on uninstall by default |
+| `WIRIPER-Doctor-<version>-Portable.zip` | Portable — unzip anywhere, run `WIRIPER-Doctor.exe`, no install |
+| `SHA256SUMS` | SHA-256 hashes — verify before running (`Get-FileHash`) |
+
+Both are self-contained Windows x64 (.NET 8 + Avalonia); no runtime install needed.
+
+### In-app update (connected to this repo)
+
+**Settings → Check for a newer version** asks GitHub for the latest release of this repository, shows version + release notes, and only after your approval downloads Setup or Portable, verifies SHA-256 against the release `SHA256SUMS`, and opens the installer for you to run yourself. Nothing downloads or installs silently. CLI: `--github-update-check`, `--github-update-download [--portable] --approve`.
+
+## What it does (16 sections)
+
+Overview · System Health · Security · Performance · Windows Repair · Drivers · Network · Storage · Memory · Crash Center · Hardware · Startup · AI Doctor · Recovery · History · Settings
+
+- **Real data only** — every reading has a source; unmeasurable = **Unavailable**, never invented. No fake scans/FPS/"cleaned GB".
+- **Security:** Defender/firewall/tamper/Secure Boot/BitLocker posture, scan history + threat detections, approval-only custom folder scan, file hash + Authenticode checker, quarantine (approval + hash-verified restore/remove), persistence/PUA heuristics labeled as heuristic, browser-extension/hosts/firewall-rule/remote-access/privacy audits (read-only).
+- **Performance & gaming:** real micro-benchmarks, interference analyzer, PresentMon detection (FPS honestly Unavailable without capture), game-mode profiles with preview/backup/rollback, DNS benchmark + safe DNS change with rollback, latency history.
+- **Repair:** documented Windows mechanisms only (SFC, DISM, Update troubleshooter, Flush DNS, Explorer restart) behind preview → risk → backup → **your approval** → verify → rollback.
+- **Drivers / Windows Update:** official sources only, documented update-check previews, unsigned/conflict analysis, approval-only driver backup, failed-update history in plain words.
+- **Storage/memory/startup:** large-file + duplicate finders (read-only, never auto-delete), browser-cache/upgrade-leftover analysis, leak suspects with evidence, boot-time breakdown.
+- **Crash Center:** minidump metadata, reliability timeline, repeated-crash grouping, BSOD codes + faulting modules in plain words, stability score.
+- **Hardware:** CPU/GPU/display refresh & HDR/audio/Bluetooth/USB audits, problem-device codes in plain words, NV UEFI/GOP readiness + VBIOS backup (analysis/backup only — **no firmware flashing**).
+- **AI Doctor:** local evidence correlation with confidence, predictions labeled **ESTIMATE**, before/after repair comparison; never executes changes itself.
+- **Beginner-first:** plain explanation per page, Good / Needs attention / Critical status, guided fix wizard, offline help search (EN/FA), onboarding tour, text scaling, WCAG-AA contrast, keyboard navigation.
+
+## Safety & privacy (hard limits)
+
+- Never disables Defender, Firewall or Windows Update.
+- No destructive auto actions, no auto-delete of user files, quarantine never auto-destroys originals.
+- Every change: preview, risk, backup record, explicit approval, verification, rollback where possible, audit log.
+- Least privilege: per-user install, no admin for normal use.
+- No uploads without explicit consent; reputation is hash-only/preview-only; reports and PC-test bundles are redacted and stay on your PC until you send them.
+- No third-party driver sites, no modified firmware, no signature bypass.
+
+## Honest status
+
+| Area | Status |
+|---|---|
+| UI, Simple/Advanced, Persian/RTL, help, wizard | Implemented + Tested (268 self-tests; screenshots of all 16 sections) |
+| Cross-platform collectors (system/storage/memory/network/process) | Implemented + Tested |
+| Windows collectors (WMI, Defender, firewall, drivers, events, SMART…) | Implemented, **UNVERIFIED** until real-PC test |
+| Safe repairs / scans / DNS & profile changes | Implemented + Tested refusal/preview guards; Windows execution **UNVERIFIED** |
+| FPS / frame-time / temperatures | Unavailable-labeled without PresentMon/sensors — Planned |
+| Setup (NSIS) + Portable + in-app GitHub update | Implemented + Tested |
+| Code signing, signed feed, OS toast, Windows service | Planned |
+| FINAL | **Not final** — owner declares final after PC test |
+
+Detail: [docs/FEATURE-MATRIX.md](docs/FEATURE-MATRIX.md) · [docs/PHASES.md](docs/PHASES.md) · [docs/RELEASE-CHECKLIST.md](docs/RELEASE-CHECKLIST.md)
+
+## Screenshots
+
+| Overview | Security | Performance | Settings |
+|---|---|---|---|
+| ![Overview](docs/screenshots/overview.png) | ![Security](docs/screenshots/security.png) | ![Performance](docs/screenshots/performance.png) | ![Settings](docs/screenshots/settings.png) |
+
+All 16 sections in `docs/screenshots/`.
+
+## Build from source
+
+.NET 8 SDK; Windows x64 target, builds on Linux/macOS too.
+
+```bash
+dotnet build src/Wiriper.Doctor -c Release
+dotnet src/Wiriper.Doctor/bin/Release/net8.0/WIRIPER-Doctor.dll --selftest
+dotnet publish src/Wiriper.Doctor -c Release -r win-x64 --self-contained true -o dist/win-x64
+makensis installer/wiriper-doctor.nsi   # Setup.exe (Inno alternative: installer/WIRIPER-Doctor.iss)
+```
+
+CLI: `--selftest --report --pc-test --pc-test-bundle --screenshot-all <dir> --github-update-check --help-search <q> --lang fa|en --ui-mode simple|advanced`
+
+## Limitations
+
+Real Windows PC test pending (Windows paths UNVERIFIED) · unsigned build (verify SHA-256) · Persian = Simple mode, Advanced detail English, no commercial font bundled (OS fallback) · FPS/temps need PresentMon/sensors.
+
+---
+
+<div dir="rtl" lang="fa">
+
+# WIRIPER Doctor — راهنمای فارسی
+
+**همه‌چیز را بفهم. از همه‌چیز محافظت کن. همه‌چیز را بهینه کن.**
+
+WIRIPER Doctor همراه لانچر و دانلود منیجر WIRIPER است: برنامه کامل شناخت، امنیت، عیب‌یابی، تعمیر و بهینه‌سازی پی‌سی ویندوزی — با دقیقاً همان طراحی لانچر و دانلود منیجر، **حالت ساده برای مبتدی‌ها به‌صورت پیش‌فرض**، حالت پیشرفته با همه جزئیات فنی، و **رابط فارسی راست‌به‌چپ**.
+
+> ⚠️ **وضعیت: نسخه کاندید انتشار ۳.۰.۰ — فاینال نیست.** تست روی پی‌سی واقعی صاحب پروژه هنوز انجام نشده، پس بخش‌های مخصوص ویندوز صادقانه **تأییدنشده (UNVERIFIED)** برچسب خورده‌اند. برنامه امضای دیجیتال ندارد (هشدار SmartScreen طبیعی است). فاینال را فقط صاحب پروژه اعلام می‌کند.
+
+## دانلود
+
+آخرین نسخه از **[Releases](https://github.com/w1ripero/wiriper-doctor/releases)**:
+
+- **`WIRIPER-Doctor-<version>-Setup.exe`** — نصب‌کننده برای کاربر فعلی، **بدون ادمین**؛ میانبر منوی استارت و حذف‌کننده دارد و داده‌های Doctor هنگام حذف پیش‌فرض نگه داشته می‌شوند.
+- **`WIRIPER-Doctor-<version>-Portable.zip`** — نسخه پرتابل؛ هرجا بازش کنید و `WIRIPER-Doctor.exe` را اجرا کنید، بدون نصب.
+- **`SHA256SUMS`** — هش SHA-256 برای بررسی سلامت فایل قبل از اجرا.
+
+هر دو مستقل‌اند (‎.NET 8 + Avalonia) و ران‌تایم جدا نمی‌خواهند.
+
+### آپدیت داخل برنامه (متصل به همین مخزن)
+
+**تنظیمات ← بررسی آپدیت در گیت‌هاب** آخرین ریلیز همین مخزن را نشان می‌دهد (نسخه + توضیحات) و فقط با تأیید شما Setup یا Portable را دانلود می‌کند، هش SHA-256 را با `SHA256SUMS` ریلیز بررسی می‌کند و نصب‌کننده را برای اجرای خودتان باز می‌کند. هیچ‌چیز بی‌صدا دانلود یا نصب نمی‌شود.
+
+## چه کارهایی می‌کند؟ (۱۶ بخش)
+
+نمای کلی · سلامت سیستم · امنیت · عملکرد · تعمیر ویندوز · درایورها · شبکه · فضای ذخیره‌سازی · حافظه · مرکز کرش · سخت‌افزار · استارت‌آپ · AI Doctor · بازیابی · تاریخچه · تنظیمات
+
+- **فقط داده واقعی** — هر عدد منبع دارد؛ هرچه قابل اندازه‌گیری نباشد «در دسترس نیست» است، نه عدد ساختگی. اسکن الکی و FPS الکی وجود ندارد.
+- **امنیت:** وضعیت Defender و فایروال و Secure Boot و BitLocker، تاریخچه اسکن و تهدیدها، اسکن پوشه دلخواه با تأیید شما، بررسی هش و امضای فایل، قرنطینه با تأیید و بررسی هش، تحلیل افزونه مرورگر، فایل hosts، قوانین فایروال، دسترسی راه دور و حریم خصوصی (فقط خواندنی).
+- **عملکرد و گیمینگ:** بنچمارک واقعی، تحلیل برنامه‌های مزاحم بازی، پروفایل گیمینگ با پیش‌نمایش و بکاپ و برگشت، بنچمارک DNS و تغییر امن DNS با برگشت، تاریخچه پینگ؛ FPS بدون PresentMon صادقانه «در دسترس نیست».
+- **تعمیر:** فقط روش‌های رسمی ویندوز (SFC، ‏DISM، عیب‌یاب آپدیت، Flush DNS) با پیش‌نمایش، ریسک، بکاپ، **تأیید شما**، بررسی و برگشت.
+- **درایور و آپدیت ویندوز:** فقط منابع رسمی، بدون سایت درایور متفرقه؛ آپدیت‌های ناموفق به زبان ساده.
+- **فضا/حافظه/استارت‌آپ:** فایل‌های بزرگ و تکراری (فقط خواندنی، حذف خودکار هرگز)، کش مرورگر، مشکوک‌های نشت حافظه با مدرک، زمان بوت.
+- **مرکز کرش:** کدهای صفحه آبی و ماژول‌های مقصر به زبان ساده، امتیاز پایداری.
+- **سخت‌افزار:** نمایشگر/رفرش/HDR، صدا، بلوتوث و USB، کد خطای دستگاه‌ها به زبان ساده، تحلیل UEFI/GOP انویدیا و بکاپ VBIOS (فقط تحلیل و بکاپ — **فلش فریمور انجام نمی‌شود**).
+- **AI Doctor:** کنار هم گذاشتن مدرک‌ها با اطمینان، پیش‌بینی با برچسب «تخمین»، مقایسه قبل/بعد تعمیر؛ خودش هیچ تغییری اجرا نمی‌کند.
+- **برای مبتدی‌ها:** توضیح ساده هر صفحه، وضعیت خوب/نیاز به توجه/بحرانی، ویزارد قدم‌به‌قدم، راهنمای داخل برنامه با جستجوی فارسی و انگلیسی، تور شروع، بزرگ‌کردن متن.
+
+## ایمنی و حریم خصوصی
+
+Defender و فایروال و آپدیت ویندوز هرگز خاموش نمی‌شوند · حذف خودکار و اقدام مخرب وجود ندارد · هر تغییر با پیش‌نمایش، بکاپ و تأیید صریح شما · نصب بدون ادمین و کمترین دسترسی · بدون رضایت شما هیچ آپلودی نیست و گزارش‌ها سانسورشده روی پی‌سی خودتان می‌مانند · بدون درایور متفرقه و فریمور دستکاری‌شده.
+
+## وضعیت صادقانه
+
+| بخش | وضعیت |
+|---|---|
+| رابط، حالت ساده/پیشرفته، فارسی/RTL، راهنما، ویزارد | پیاده‌سازی + تست (۲۶۸ تست داخلی، اسکرین هر ۱۶ بخش) |
+| داده‌های عمومی سیستم/فضا/حافظه/شبکه | پیاده‌سازی + تست |
+| بخش‌های مخصوص ویندوز | پیاده‌سازی، تا تست پی‌سی واقعی **تأییدنشده** |
+| تعمیر امن/اسکن/تغییر DNS | گارد تأیید تست شده؛ اجرای ویندوزی **تأییدنشده** |
+| FPS و دما | بدون PresentMon/سنسور «در دسترس نیست» |
+| Setup و Portable و آپدیت گیت‌هاب داخل برنامه | پیاده‌سازی + تست |
+| امضای دیجیتال و سرویس پس‌زمینه | در برنامه آینده |
+| فاینال | **فاینال نیست** — بعد از تست پی‌سی، صاحب پروژه اعلام می‌کند |
+
+## ساخت از سورس
+
+نیازمند ‎.NET 8 SDK:
+
+```bash
+dotnet build src/Wiriper.Doctor -c Release
+dotnet src/Wiriper.Doctor/bin/Release/net8.0/WIRIPER-Doctor.dll --selftest
+dotnet publish src/Wiriper.Doctor -c Release -r win-x64 --self-contained true -o dist/win-x64
+makensis installer/wiriper-doctor.nsi
+```
+
+## محدودیت‌ها
+
+تست پی‌سی واقعی ویندوزی هنوز انجام نشده · بدون امضای دیجیتال (هش را بررسی کنید) · فارسی حالت ساده کامل است و جزئیات پیشرفته انگلیسی می‌ماند؛ فونت تجاری داخل برنامه نیست · FPS/دما نیازمند PresentMon/سنسور است.
+
+</div>
