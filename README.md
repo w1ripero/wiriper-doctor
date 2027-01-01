@@ -4,15 +4,15 @@
 
 WIRIPER Doctor is the PC intelligence, security, diagnostics, repair and performance companion to the WIRIPER Launcher and WIRIPER Download Manager — in the exact same design language (nebula glass, W mark, restrained white + warm-amber focus), with a beginner-friendly **Simple mode by default**, an **Advanced mode** with every technical detail, and **Persian (Farsi) + RTL** simple labels.
 
-> ⚠️ **Status: release candidate 3.0.9 — NOT FINAL.** The real-PC test on the owner's Windows machine is still **pending**, so Windows-only collectors are honestly labeled **UNVERIFIED**. Builds are **unsigned** (SmartScreen warning expected); code signing is Planned. Only the project owner declares FINAL.
+> ⚠️ **Status: release candidate 3.0.10 — NOT FINAL.** The real-PC test on the owner's Windows machine is still **pending**, so Windows-only collectors are honestly labeled **UNVERIFIED**. Builds are **unsigned** (SmartScreen warning expected); code signing is Planned. Only the project owner declares FINAL.
 
 ![Overview](docs/screenshots/overview.png)
 
 ## Download
 
-Latest release: **[v3.0.9](https://github.com/w1ripero/wiriper-doctor/releases/tag/v3.0.9)** · [All releases](https://github.com/w1ripero/wiriper-doctor/releases)
+Latest release: **[v3.0.10](https://github.com/w1ripero/wiriper-doctor/releases/tag/v3.0.10)** · [All releases](https://github.com/w1ripero/wiriper-doctor/releases)
 
-Direct downloads (latest release): [Setup.exe](https://github.com/w1ripero/wiriper-doctor/releases/latest/download/WIRIPER-Doctor-3.0.9-Setup.exe) · [Portable.zip](https://github.com/w1ripero/wiriper-doctor/releases/latest/download/WIRIPER-Doctor-3.0.9-Portable.zip) · [SHA256SUMS](https://github.com/w1ripero/wiriper-doctor/releases/latest/download/SHA256SUMS)
+Direct downloads (latest release): [Setup.exe](https://github.com/w1ripero/wiriper-doctor/releases/latest/download/WIRIPER-Doctor-3.0.10-Setup.exe) · [Portable.zip](https://github.com/w1ripero/wiriper-doctor/releases/latest/download/WIRIPER-Doctor-3.0.10-Portable.zip) · [SHA256SUMS](https://github.com/w1ripero/wiriper-doctor/releases/latest/download/SHA256SUMS)
 
 | Asset | What it is |
 |---|---|
@@ -43,7 +43,7 @@ Overview · System Health · Security · Performance · Windows Repair · Driver
 - **PC-test guide (3.0.2):** in-app Persian 9-step PC-test guide (Settings, RTL) + one-click redacted return-bundle reminder (Overview/Settings); nothing uploads itself.
 - **Beginner home:** Simple Overview starts with traffic-light status, a 3-step Start here card, and one next-step card for the most serious real issue.
 - **Startup + scan cancellation (3.0.7):** strict stress (`--stress-startup-scan`): single-flight scan gate (50 parallel starts → exactly 1 check, honest busy message), prompt mid-flight cancellation, 20 rapid start/cancel cycles, clean-close session cycle. Fixed: auto-refresh timer + clean-close handler were hidden behind a comment (every startup falsely said "did not close cleanly", 60s refresh never ran); main scan is now cancellable (sidebar button becomes Stop) and can no longer overlap the Overview check.
-- **Launcher-identical installer (3.0.9):** Setup now follows the WIRIPER launcher installer exactly (same NSIS flow, per-user no-admin install, Desktop + Start Menu shortcuts, uninstaller with keep/remove-data choice, version metadata), branded WIRIPER Doctor.
+- **Launcher-identical installer, hardened (3.0.10):** Setup follows the WIRIPER launcher installer (same NSIS structure, per-user no-admin install, Desktop + Start Menu shortcuts, uninstaller with keep/remove-data choice, version metadata), branded WIRIPER Doctor — plus Phase 69 guards: if Doctor is still running (e.g. in-app update), Setup asks and closes it before replacing locked files instead of half-installing; silent uninstall keeps your data by default; uninstall refuses an unexpected folder. Audit: `--installer-audit`.
 - **Approval path + persistence (3.0.8):** strict stress (`--stress-confirm`): approved repairs (SFC/DISM, Defender custom scan, driver export, VBIOS backup, restore point) now run off the UI thread so the window never freezes, update downloads are truly awaited (no early "Done"), result cards never touch a closed window or the wrong page, settings are written atomically (crash mid-save cannot reset them), one corrupt quarantine line no longer hides the rest, and signature/lookup/Flush-DNS/Defender-scan process calls have real timeouts instead of hanging on ReadToEnd. Self-test 312/312.
 - **Slow/failing Windows reads (3.0.6):** strict simulation (`--simulate-slow-ps`) of slow, failing, empty and multi-argument PowerShell/collector calls through the real process path: timeouts return promptly with an exact reason, non-zero exits surface the exact error (partial output is not success), multi-argument commands are no longer mangled, and a background scan finishing no longer wipes the result card or typed input you are looking at. Self-test 296/296.
 - **Every button answers (3.0.5):** after the real-PC report "opens, nothing works", all 142 click handlers were audited (`--handler-audit`): 83 data buttons now run off the UI thread with a visible Working state and an exact-error card on failure, 17 approval actions show progress + exact errors, navigation/settings are error-guarded, zero empty handlers. No silent failure, no frozen window from a slow Windows read.
@@ -107,7 +107,7 @@ Real Windows PC test pending (Windows paths UNVERIFIED) · unsigned build (verif
 
 WIRIPER Doctor همراه لانچر و دانلود منیجر WIRIPER است: برنامه کامل شناخت، امنیت، عیب‌یابی، تعمیر و بهینه‌سازی پی‌سی ویندوزی — با دقیقاً همان طراحی لانچر و دانلود منیجر، **حالت ساده برای مبتدی‌ها به‌صورت پیش‌فرض**، حالت پیشرفته با همه جزئیات فنی، و **رابط فارسی راست‌به‌چپ**.
 
-> ⚠️ **وضعیت: نسخه کاندید انتشار ۳.۰.۴ — فاینال نیست.** تست روی پی‌سی واقعی صاحب پروژه هنوز انجام نشده، پس بخش‌های مخصوص ویندوز صادقانه **تأییدنشده (UNVERIFIED)** برچسب خورده‌اند. برنامه امضای دیجیتال ندارد (هشدار SmartScreen طبیعی است). فاینال را فقط صاحب پروژه اعلام می‌کند.
+> ⚠️ **وضعیت: نسخه کاندید انتشار ۳.۰.۱۰ — فاینال نیست.** تست روی پی‌سی واقعی صاحب پروژه هنوز انجام نشده، پس بخش‌های مخصوص ویندوز صادقانه **تأییدنشده (UNVERIFIED)** برچسب خورده‌اند. برنامه امضای دیجیتال ندارد (هشدار SmartScreen طبیعی است). فاینال را فقط صاحب پروژه اعلام می‌کند.
 
 ## دانلود
 
@@ -146,7 +146,7 @@ Defender و فایروال و آپدیت ویندوز هرگز خاموش نمی
 
 | بخش | وضعیت |
 |---|---|
-| رابط، حالت ساده/پیشرفته، فارسی/RTL، راهنما، ویزارد | پیاده‌سازی + تست (۲۶۸ تست داخلی، اسکرین هر ۱۶ بخش) |
+| رابط، حالت ساده/پیشرفته، فارسی/RTL، راهنما، ویزارد | پیاده‌سازی + تست (۳۱۵ تست داخلی، اسکرین هر ۱۶ بخش) |
 | داده‌های عمومی سیستم/فضا/حافظه/شبکه | پیاده‌سازی + تست |
 | بخش‌های مخصوص ویندوز | پیاده‌سازی، تا تست پی‌سی واقعی **تأییدنشده** |
 | تعمیر امن/اسکن/تغییر DNS | گارد تأیید تست شده؛ اجرای ویندوزی **تأییدنشده** |
